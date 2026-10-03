@@ -147,7 +147,7 @@ const About = () => {
               />
             </div>
             <div className="mt-4 pt-4 border-t-2 border-mono-text">
-              <table className="w-full text-sm">
+              <table className="w-full text-sm mb-0">
                 <tbody>
                   <tr>
                     <td className="text-mono-text-alt py-1 border-0 w-1/2">Experience:</td>

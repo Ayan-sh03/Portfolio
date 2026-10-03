@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import ProjectArt, { hasProjectArt } from "./ProjectArt";
 
 const ProjectCard = ({
   imageUrl,
@@ -10,14 +11,15 @@ const ProjectCard = ({
   tags = [],
   index = 0,
 }: {
-  imageUrl: string;
+  imageUrl?: string;
   title: string;
   description: string;
   gitUrl: string;
-  prevUrl: string;
+  prevUrl?: string;
   tags?: string[];
   index?: number;
 }) => {
+  const slug = gitUrl.split("/").pop()?.toLowerCase() ?? "";
   return (
     <div className="border-2 border-mono-text bg-mono-bg-alt hover:border-accent transition-colors duration-300 h-full flex flex-col">
       {/* Header */}
@@ -32,19 +34,31 @@ const ProjectCard = ({
 
       {/* Image */}
       <div className="relative h-40 border-b-2 border-mono-text overflow-hidden">
-        <Image
-          src={imageUrl}
-          alt={title}
-          fill
-          className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
-        />
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={title}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
+          />
+        ) : hasProjectArt(slug) ? (
+          <ProjectArt slug={slug} />
+        ) : (
+          <div className="h-full p-4 flex flex-col justify-center gap-1 text-sm">
+            <span className="text-mono-text-alt truncate">
+              <span className="text-accent">$</span> cd ~/{slug}
+            </span>
+            <span className="text-mono-text">{tags.join(" · ")}</span>
+          </div>
+        )}
       </div>
 
       {/* Content */}
       <div className="p-4 flex-1 flex flex-col">
         <div className="text-mono-text-alt text-xs mb-2">{"// " + title.toLowerCase().replace(/\s+/g, "_")}</div>
         
-        <h3 className="text-mono-text font-bold text-lg mb-2 uppercase tracking-wide">
+        <h3 className="text-mono-text font-bold text-lg mt-0 mb-2 uppercase tracking-wide">
           {title}
         </h3>
         
@@ -75,13 +89,15 @@ const ProjectCard = ({
           >
             [Source]
           </Link>
-          <Link
-            href={prevUrl}
-            target="_blank"
-            className="text-sm text-mono-text-alt hover:text-accent hover:bg-transparent no-underline transition-colors"
-          >
-            [Live Demo]
-          </Link>
+          {prevUrl && (
+            <Link
+              href={prevUrl}
+              target="_blank"
+              className="text-sm text-mono-text-alt hover:text-accent hover:bg-transparent no-underline transition-colors"
+            >
+              [Live Demo]
+            </Link>
+          )}
         </div>
       </div>
     </div>
