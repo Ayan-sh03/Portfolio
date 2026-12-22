@@ -5,7 +5,7 @@ import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-const latestProjects = ["symphony", "mini-llm", "chess-review", "termx", "kueue"];
+const latestProjects = ["nucage", "ticker", "termx", "symphony", "mini-llm"];
 
 const nowItems = [
   { verb: "building", what: "agent infra", color: "text-accent" },

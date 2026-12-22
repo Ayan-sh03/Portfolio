@@ -87,60 +87,38 @@ const MiniLLM = () => {
   );
 };
 
-const ChessReview = () => {
-  // Rank 8 → 1, "." = empty
-  const board = [
-    "r...k..r",
-    "pp..bppp",
-    "..n.pn..",
-    "...p....",
-    "...P.B..",
-    "..N.PN..",
-    "PP...PPP",
-    "R..QKB.R",
-  ];
-  const glyph: Record<string, string> = {
-    k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟",
-    K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
-  };
-  const best = new Set(["2,5", "1,5"]); // f6 → f7 style highlight
-  return (
-    <Frame>
-      <div className="flex gap-3 h-full">
-        <div className="flex gap-1 shrink-0">
-          <div className="w-1.5 h-[128px] relative border border-mono-text-alt">
-            <div className="absolute bottom-0 left-0 right-0 h-[64%] bg-mono-text" />
-          </div>
-          <div className="grid grid-cols-8 w-[128px] h-[128px] border border-mono-text-alt">
-            {board.flatMap((row, r) =>
-              row.split("").map((ch, c) => {
-                const key = `${r},${c}`;
-                const dark = (r + c) % 2 === 1;
-                const style = best.has(key)
-                  ? tint(45, "var(--accent-color)")
-                  : dark
-                    ? tint(22)
-                    : tint(6);
-                return (
-                  <div key={key} className="flex items-center justify-center text-[12px] leading-none text-mono-text" style={style}>
-                    {glyph[ch] ?? ""}
-                  </div>
-                );
-              }),
-            )}
-          </div>
+const Nucage = () => (
+  <Frame>
+    <div className="flex items-center justify-between mb-1">
+      <span className="text-mono-text">nucage · sandbox</span>
+      <span className="text-accent">60 tools → 2</span>
+    </div>
+    <div className="truncate">
+      <span className="text-accent-cyan">execute_nu</span>{" "}
+      <span className="text-mono-text">gh prs | where failed | first 5</span>
+    </div>
+    <div className="mt-2 space-y-1">
+      <div className="flex items-center gap-2">
+        <span className="w-[54px] shrink-0">direct</span>
+        <div className="flex-1 h-[8px] border border-mono-text-alt">
+          <div className="h-full w-full" style={tint(35)} />
         </div>
-        <div className="flex flex-col justify-center gap-1 min-w-0 whitespace-nowrap">
-          <div className="text-mono-text">eval +1.2</div>
-          <div><span className="text-accent">★</span> best 14</div>
-          <div><span className="text-accent-yellow">?!</span> inacc. 3</div>
-          <div><span className="text-accent-alt">??</span> blunder 1</div>
-          <div className="text-mono-text">acc 87.4%</div>
-        </div>
+        <span className="w-[34px] text-right">374k</span>
       </div>
-    </Frame>
-  );
-};
+      <div className="flex items-center gap-2">
+        <span className="w-[54px] shrink-0 text-mono-text">nucage</span>
+        <div className="flex-1 h-[8px] border border-mono-text-alt">
+          <div className="h-full w-[20%]" style={tint(85, "var(--accent-color)")} />
+        </div>
+        <span className="w-[34px] text-right text-accent">75.9k</span>
+      </div>
+    </div>
+    <div className="mt-2 truncate">
+      <span className="text-accent">−79.7%</span> prompt tokens ·{" "}
+      <span className="text-mono-text">8/8 pass</span>
+    </div>
+  </Frame>
+);
 
 const Termx = () => (
   <Frame>
@@ -213,61 +191,13 @@ const Gavel = () => (
   </Frame>
 );
 
-const AgentPay = () => {
-  const steps = [
-    { label: "agent", color: "var(--accent-cyan)" },
-    { label: "JWT", color: "var(--accent-purple)" },
-    { label: "OPA", color: "var(--accent-yellow)" },
-    { label: "pay", color: "var(--accent-color)" },
-  ];
-  return (
-    <Frame>
-      <div className="flex items-center gap-1 mb-2">
-        {steps.map((s, i) => (
-          <div key={s.label} className="flex items-center gap-1">
-            <span className="border border-mono-text-alt px-1.5 text-mono-text" style={tint(14, s.color)}>
-              {s.label}
-            </span>
-            {i < steps.length - 1 && <span>→</span>}
-          </div>
-        ))}
-      </div>
-      <div className="truncate">POST /v1/purchases</div>
-      <div className="truncate">{"{ sku: \"credits\", amt: 12 }"}</div>
-      <div className="truncate"><span className="text-accent">allow</span> spend 12.00 ≤ daily 50.00</div>
-      <div className="truncate"><span className="text-accent-alt">deny</span> category &quot;physical&quot;</div>
-      <div className="truncate text-mono-text">audit tx_9f2c… 201 Created</div>
-    </Frame>
-  );
-};
-
-const SlopScan = () => (
-  <Frame>
-    <Prompt>slop-scan ./...</Prompt>
-    <div className="truncate"><span className="text-accent-yellow">warn</span> user.go:42 restated comment</div>
-    <div className="truncate"><span className="text-accent-yellow">warn</span> sync.go:18 needless wrapper</div>
-    <div className="truncate"><span className="text-accent-alt">high</span> repo.go:97 swallowed error</div>
-    <div className="truncate"><span className="text-accent-yellow">warn</span> main.go:7 leftover TODO</div>
-    <div className="mt-1 flex items-center gap-2">
-      <span className="text-mono-text">score</span>
-      <div className="flex-1 h-[8px] border border-mono-text-alt">
-        <div className="h-full w-[23%]" style={tint(80, "var(--accent-yellow)")} />
-      </div>
-      <span className="text-mono-text">23</span>
-    </div>
-    <div className="truncate">4 findings · 128 files</div>
-  </Frame>
-);
-
 const ART: Record<string, () => ReactNode> = {
+  nucage: Nucage,
   symphony: Symphony,
   "mini-llm": MiniLLM,
-  "chess-review": ChessReview,
   termx: Termx,
   kueue: Kueue,
   gavel: Gavel,
-  agentpay: AgentPay,
-  "slop-scan-go": SlopScan,
 };
 
 export const hasProjectArt = (slug: string) => slug in ART;

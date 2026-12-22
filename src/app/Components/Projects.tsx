@@ -16,6 +16,32 @@ type Project = {
 const projectsData: Project[] = [
   {
     id: 1,
+    title: "nucage",
+    description:
+      "Sandboxed in-process Nushell engine in Rust that bridges MCP servers, OpenAPI specs, and REST APIs into two LLM tools — cutting prompt tokens by ~80%.",
+    gitUrl: "https://github.com/Ayan-sh03/nucage",
+    tags: ["Rust", "MCP", "Nushell"],
+  },
+  {
+    id: 2,
+    title: "Ticker",
+    description:
+      "Concurrent-safe event seat reservation system where a seat is never sold twice: all-or-nothing 1–6 seat holds, organizer tools, and an invariant audit.",
+    imageUrl: "/projects/ticker.png",
+    gitUrl: "https://github.com/Ayan-sh03/ticker",
+    prevUrl: "https://ticker-neon.vercel.app",
+    tags: ["Go", "PostgreSQL", "React"],
+  },
+  {
+    id: 3,
+    title: "termx",
+    description:
+      "Terminal-native AI coding agent in Rust supporting OpenAI & Anthropic APIs, subagents, MCP tools, context compaction, permissions, and headless CI mode.",
+    gitUrl: "https://github.com/Ayan-sh03/termx",
+    tags: ["Rust", "MCP", "AI Agents"],
+  },
+  {
+    id: 4,
     title: "Symphony",
     description:
       "Turns issue trackers into queues for autonomous coding agents: isolated workspace per issue, runs Codex/OpenCode, reports back, with a live web console.",
@@ -23,7 +49,7 @@ const projectsData: Project[] = [
     tags: ["TypeScript", "Node.js", "AI Agents"],
   },
   {
-    id: 2,
+    id: 5,
     title: "Mini LLM",
     description:
       "A 123M-parameter GPT trained from scratch: custom BPE tokenizer, token shards, WSD schedule and a single-GPU PyTorch training loop on cloud GPUs.",
@@ -31,23 +57,16 @@ const projectsData: Project[] = [
     tags: ["Python", "PyTorch", "LLM"],
   },
   {
-    id: 3,
-    title: "Chess Review",
+    id: 6,
+    title: "Lanternfall",
     description:
-      "100% client-side chess game review. Two-pass Stockfish 16 NNUE analysis in a Web Worker, move classification and accuracy reports.",
-    gitUrl: "https://github.com/Ayan-sh03/chess-review",
-    tags: ["TypeScript", "WASM", "Stockfish"],
+      "Top-down action dungeon crawler for Windows & Android: seven procedural depths, lamp-oil economy, parries, kindling builds, and permadeath Descent mode.",
+    imageUrl: "/projects/lanternfall.png",
+    gitUrl: "https://github.com/Ayan-sh03/lanternfall",
+    tags: ["Godot", "GDScript", "Game Dev"],
   },
   {
-    id: 4,
-    title: "termx",
-    description:
-      "Terminal-native AI coding agent with file, shell and search tools, streaming responses and an approval flow for destructive actions.",
-    gitUrl: "https://github.com/Ayan-sh03/termx",
-    tags: ["Rust", "Tokio", "LLM"],
-  },
-  {
-    id: 5,
+    id: 7,
     title: "Kueue",
     description:
       "Persistent message queue server: ack/nack with at-least-once delivery, visibility timeouts, dead letter queues and long polling.",
@@ -55,7 +74,7 @@ const projectsData: Project[] = [
     tags: ["Go", "Pebble", "Distributed Systems"],
   },
   {
-    id: 6,
+    id: 8,
     title: "Gavel",
     description:
       "Concurrent-safe auction backend with anti-sniping, row-level locking for bids, real-time SSE streams and rate limiting.",
@@ -63,29 +82,14 @@ const projectsData: Project[] = [
     tags: ["Go", "PostgreSQL", "SSE"],
   },
   {
-    id: 7,
-    title: "AgentPay",
-    description:
-      "Payment gateway for AI agents with JWT auth, OPA policy enforcement, spending limits and audit logging.",
-    gitUrl: "https://github.com/Ayan-sh03/agentpay",
-    tags: ["Java", "Spring WebFlux", "OPA"],
-  },
-  {
-    id: 8,
-    title: "slop-scan-go",
-    description:
-      "Deterministic CLI that finds AI-associated slop patterns in Go repositories.",
-    gitUrl: "https://github.com/Ayan-sh03/slop-scan-go",
-    tags: ["Go", "CLI", "Static Analysis"],
-  },
-  {
-    id: 10,
+    id: 9,
     title: "Anoq",
-    description: "No-BS feedback form creator with AI form generation.",
+    description:
+      "No-BS anonymous feedback form builder with AI form generation, live event QR display, response analytics, and CSV export.",
     imageUrl: "/projects/anoq.png",
     gitUrl: "https://github.com/Ayan-sh03/anoq",
     prevUrl: "https://anoq.vercel.app",
-    tags: ["Next.js", "TypeScript", "AI"],
+    tags: ["Next.js", "Go", "PostgreSQL"],
   },
 ];
 
